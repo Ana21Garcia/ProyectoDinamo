@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DINAMO - Sistema de Ventas</title>
+    <style>
+        /* Reset y estilos base */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Header */
+        .header {
+            background-color: rgb(20, 3, 68);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-img {
+            height: 50px;
+            margin-right: 15px;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-item {
+            margin-left: 20px;
+        }
+        
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+        
+        /* Contenido principal */
+        .content {
+            flex: 1;
+            padding: 20px 0;
+        }
+        
+        .btn-return {
+            background-color: #34495e;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .sale-container {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .sale-container h2 {
+            margin-bottom: 20px;
+            color: rgb(20, 3, 68);
+        }
+        
+        /* Formulario de productos */
+        .product-input {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .product-input input {
+            flex: 1;
+            min-width: 150px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .product-input button {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        
+        .product-input button:hover {
+            background-color: #c0392b;
+        }
+        
+        /* Tabla de productos */
+        .products-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        
+        .products-table th, .products-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .products-table th {
+            background-color: #ecf0f1;
+            font-weight: 600;
+        }
+        
+        .products-table tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .quantity-input, .price-input {
+            width: 80px;
+            padding: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            text-align: center;
+        }
+        
+        .delete-btn {
+            color: #e74c3c;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        /* Sección total */
+        .total-section {
+            background-color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: right;
+        }
+        
+        .total-amount {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e74c3c;
+            margin-top: 5px;
+        }
+        
+        /* Botones de acción */
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            justify-content: flex-end;
+        }
+        
+        .action-buttons button {
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .complete-sale {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+        }
+        
+        .complete-sale:hover {
+            background-color: #c0392b;
+        }
+        
+        .print-ticket {
+            background-color: white;
+            color: #e74c3c;
+            border: 1px solid #e74c3c;
+        }
+        
+        .print-ticket:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .print-ticket:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: rgb(20, 3, 68);
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            margin-top: auto;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .nav-menu {
+                margin-top: 15px;
+                flex-wrap: wrap;
+            }
+            
+            .nav-item {
+                margin: 5px;
+            }
+            
+            .product-input {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .product-input input, 
+            .product-input button {
+                width: 100%;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .action-buttons button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo-container">
+                <img src="img/Sinfondo.png" alt="DINAMO" class="logo-img">
+                <h1>DINAMO</h1>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a class="nav-link" href="menu_principal.html">Inicio</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Proveedores</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Servicios</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Inventario</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Clientes</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Compras</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Stock</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="venta.html">Ventas</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="salir.html">Salir</a>
+                </li>
+            </ul>
+        </div>
+    </header>
+    
+    <div class="content">
+        <div class="container">
+            <a href="menu_principal.html" class="btn-return">← Regresar al Menú</a>
+            
+            <div class="sale-container">
+                <h2>Venta</h2>
+                
+                <div class="product-input">
+                    <input type="text" placeholder="Nombre del producto" id="product-name">
+                    <input type="number" placeholder="Cantidad" id="product-quantity" min="1" value="1">
+                    <input type="number" placeholder="Precio" id="product-price" min="0" step="0.01">
+                    <button id="add-product">Agregar</button>
+                </div>
+                
+                <table class="products-table">
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Cantidad</th>
+                            <th>Precio Unitario</th>
+                            <th>Total</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="products-list">
+                        <tr>
+                            <td colspan="5" style="text-align: center;">No hay productos agregados</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="total-section">
+                    <div>Total:</div>
+                    <div class="total-amount">$0.00</div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="complete-sale">Realizar Venta</button>
+                    <button class="print-ticket" disabled>Imprimir Ticket</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>Sistema de Ventas DINAMO &copy; 2023</p>
+    </div>
+
+    <script>
+        // Variables para almacenar productos
+        let products = [];
+        
+        // Referencias a elementos del DOM
+        const productNameInput = document.getElementById('product-name');
+        const productQuantityInput = document.getElementById('product-quantity');
+        const productPriceInput = document.getElementById('product-price');
+        const addProductBtn = document.getElementById('add-product');
+        const productsList = document.getElementById('products-list');
+        const totalAmount = document.querySelector('.total-amount');
+        const completeSaleBtn = document.querySelector('.complete-sale');
+        const printTicketBtn = document.querySelector('.print-ticket');
+        
+        // Agregar producto
+        addProductBtn.addEventListener('click', function() {
+            const name = productNameInput.value.trim();
+            const quantity = parseInt(productQuantityInput.value);
+            const price = parseFloat(productPriceInput.value);
+            
+            if (name && quantity > 0 && price >= 0) {
+                // Agregar producto al array
+                const product = {
+                    id: Date.now(), // ID único
+                    name: name,
+                    quantity: quantity,
+                    price: price,
+                    total: quantity * price
+                };
+                
+                products.push(product);
+                
+                // Actualizar la tabla
+                updateProductsTable();
+                
+                // Limpiar inputs
+                productNameInput.value = '';
+                productQuantityInput.value = '1';
+                productPriceInput.value = '';
+                
+                // Enfocar el campo de nombre
+                productNameInput.focus();
+            } else {
+                alert('Por favor, complete todos los campos correctamente');
+            }
+        });
+        
+        // Actualizar tabla de productos
+        function updateProductsTable() {
+            // Limpiar tabla
+            productsList.innerHTML = '';
+            
+            if (products.length === 0) {
+                productsList.innerHTML = '<tr><td colspan="5" style="text-align: center;">No hay productos agregados</td></tr>';
+                printTicketBtn.disabled = true;
+                return;
+            }
+            
+            // Habilitar botón de imprimir
+            printTicketBtn.disabled = false;
+            
+            // Agregar productos a la tabla
+            products.forEach(product => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${product.name}</td>
+                    <td><input type="number" class="quantity-input" value="${product.quantity}" min="1" data-id="${product.id}"></td>
+                    <td><input type="number" class="price-input" value="${product.price.toFixed(2)}" min="0" step="0.01" data-id="${product.id}"></td>
+                    <td>$${product.total.toFixed(2)}</td>
+                    <td><button class="delete-btn" data-id="${product.id}">✕</button></td>
+                `;
+                productsList.appendChild(row);
+            });
+            
+            // Agregar event listeners a los inputs de cantidad y precio
+            document.querySelectorAll('.quantity-input').forEach(input => {
+                input.addEventListener('change', updateProduct);
+            });
+            
+            document.querySelectorAll('.price-input').forEach(input => {
+                input.addEventListener('change', updateProduct);
+            });
+            
+            // Agregar event listeners a los botones de eliminar
+            document.querySelectorAll('.delete-btn').forEach(button => {
+                button.addEventListener('click', deleteProduct);
+            });
+            
+            // Actualizar total
+            updateTotal();
+        }
+        
+        // Actualizar producto
+        function updateProduct(e) {
+            const id = parseInt(e.target.dataset.id);
+            const product = products.find(p => p.id === id);
+            
+            if (product) {
+                if (e.target.classList.contains('quantity-input')) {
+                    product.quantity = parseInt(e.target.value);
+                } else if (e.target.classList.contains('price-input')) {
+                    product.price = parseFloat(e.target.value);
+                }
+                
+                product.total = product.quantity * product.price;
+                
+                // Actualizar el total en la tabla
+                const row = e.target.closest('tr');
+                row.cells[3].textContent = `$${product.total.toFixed(2)}`;
+                
+                // Actualizar total general
+                updateTotal();
+            }
+        }
+        
+        // Eliminar producto
+        function deleteProduct(e) {
+            const id = parseInt(e.target.dataset.id);
+            products = products.filter(p => p.id !== id);
+            updateProductsTable();
+        }
+        
+        // Actualizar total
+        function updateTotal() {
+            const total = products.reduce((sum, product) => sum + product.total, 0);
+            totalAmount.textContent = `$${total.toFixed(2)}`;
+        }
+        
+        // Completar venta
+        completeSaleBtn.addEventListener('click', function() {
+            if (products.length === 0) {
+                alert('No hay productos en la venta');
+                return;
+            }
+            
+            // Aquí iría la lógica para procesar la venta en un sistema real
+            // Por ahora, solo mostramos un mensaje
+            const total = products.reduce((sum, product) => sum + product.total, 0);
+            
+            alert(`Venta completada con éxito!\nTotal: $${total.toFixed(2)}`);
+            
+            // Limpiar productos
+            products = [];
+            updateProductsTable();
+        });
+        
+        // Imprimir ticket
+        printTicketBtn.addEventListener('click', function() {
+            if (products.length === 0) {
+                alert('No hay productos en la venta');
+                return;
+            }
+            
+            // Crear contenido del ticket
+            let ticketContent = `
+                <div style="font-family: Arial, sans-serif; max-width: 300px; margin: 0 auto;">
+                    <h2 style="text-align: center; color: rgb(20, 3, 68);">DINAMO</h2>
+                    <p style="text-align: center;">Ticket de Venta</p>
+                    <hr>
+                    <table style="width: 100%;">
+            `;
+            
+            products.forEach(product => {
+                ticketContent += `
+                    <tr>
+                        <td>${product.name}</td>
+                        <td>${product.quantity} x $${product.price.toFixed(2)}</td>
+                        <td>$${product.total.toFixed(2)}</td>
+                    </tr>
+                `;
+            });
+            
+            const total = products.reduce((sum, product) => sum + product.total, 0);
+            
+            ticketContent += `
+                    </table>
+                    <hr>
+                    <p style="text-align: right; font-weight: bold;">Total: $${total.toFixed(2)}</p>
+                    <p style="text-align: center; font-size: 12px;">Gracias por su compra</p>
+                </div>
+            `;
+            
+            // Abrir ventana de impresión
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <html>
+                    <head>
+                        <title>Ticket de Venta</title>
+                    </head>
+                    <body>
+                        ${ticketContent}
+                    </body>
+                </html>
+            `);
+            printWindow.document.close();
+            printWindow.print();
+        });
+        
+        // Permitir agregar productos con Enter
+        productNameInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addProductBtn.click();
+            }
+        });
+        
+        productPriceInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addProductBtn.click();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DINAMO - Compras</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Header */
+        .header {
+            background-color: rgb(20, 3, 68);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-img {
+            height: 50px;
+            margin-right: 15px;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-item {
+            margin-left: 20px;
+        }
+        
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+
+        .btn-return {
+            background-color: #34495e;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .card {
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-primary {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+        }
+        
+        .table th {
+            background-color: #f1f1f1;
+        }
+        
+        .total-box {
+            background-color: #e9ecef;
+            padding: 15px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        .content {
+            flex: 1;
+            padding: 20px 0;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: rgb(20, 3, 68);
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            margin-top: auto;
+        }
+        
+        .quantity-input {
+            width: 80px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo-container">
+                <img src="img/Sinfondo.png" alt="DINAMO" class="logo-img">
+                <h1>DINAMO</h1>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a class="nav-link" href="menu_principal.html">Inicio</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="proveedores.html">Proveedores</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Servicios</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="inventario.html">Inventario</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Clientes</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="compras.html">Compras</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="stock.html">Stock</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="venta.html">Ventas</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="salir.html">Salir</a>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="content">
+        <div class="container mt-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <a href="menu_principal.html" class="btn-return">← Regresar al Menú</a>
+            </div>
+
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="card mb-4">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="card-title mb-0"><i class="fas fa-cart-plus me-2"></i>Productos Disponibles</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover" id="tablaProductos">
+                                    <thead>
+                                        <tr>
+                                            <th>Producto</th>
+                                            <th>Marca</th>
+                                            <th>Modelo</th>
+                                            <th>Precio</th>
+                                            <th>Cantidad</th>
+                                            <th>Agregar</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="cuerpoTablaProductos">
+                                        <!-- Los productos se cargarán aquí con JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card mb-4">
+                        <div class="card-header bg-info text-white">
+                            <h5 class="card-title mb-0"><i class="fas fa-shopping-basket me-2"></i>Carrito de Compras</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Producto</th>
+                                            <th>Cantidad</th>
+                                            <th>Precio</th>
+                                            <th>Total</th>
+                                            <th>Acción</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="carrito">
+                                        <tr>
+                                            <td colspan="5" class="text-center">No hay productos agregados</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="total-box text-end mt-3">
+                                <h5>Total: <span id="total">$0.00</span></h5>
+                            </div>
+                            <div class="d-grid gap-2 mt-3">
+                                <button class="btn btn-success" id="realizarCompra">
+                                    <i class="fas fa-cash-register me-1"></i> Realizar Compra
+                                </button>
+                                <button class="btn btn-secondary" id="imprimirTicket">
+                                    <i class="fas fa-receipt me-1"></i> Imprimir Ticket
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para confirmar compra -->
+    <div class="modal fade" id="confirmarCompraModal" tabindex="-1" aria-labelledby="confirmarCompraModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="confirmarCompraModalLabel">Confirmar Compra</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>¿Está seguro de que desea realizar esta compra?</p>
+                    <div class="total-box text-center">
+                        <h5>Total a pagar: <span id="totalModal">$0.00</span></h5>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-success" id="confirmarCompra">Confirmar Compra</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Sistema de Compras DINAMO &copy; 2023</p>
+    </div>
+
+    <!-- Bootstrap JS y dependencias -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Datos de ejemplo de productos
+        let productos = [
+            {id: 1, nombre: "Laptop", marca: "HP", modelo: "Pavilion 15", precio: 12000.00},
+            {id: 2, nombre: "Smartphone", marca: "Samsung", modelo: "Galaxy S21", precio: 8999.99},
+            {id: 3, nombre: "Televisor", marca: "LG", modelo: "OLED 55\"", precio: 15999.50},
+            {id: 4, nombre: "Impresora", marca: "Epson", modelo: "L3150", precio: 3499.00}
+        ];
+
+        // Carrito de compras
+        let carrito = [];
+
+        // Cargar productos al iniciar
+        document.addEventListener('DOMContentLoaded', function() {
+            cargarProductos();
+            
+            // Event listeners
+            document.getElementById('realizarCompra').addEventListener('click', mostrarConfirmacionCompra);
+            document.getElementById('confirmarCompra').addEventListener('click', realizarCompra);
+            document.getElementById('imprimirTicket').addEventListener('click', imprimirTicket);
+        });
+
+        // Función para cargar los productos en la tabla
+        function cargarProductos() {
+            const cuerpoTabla = document.getElementById('cuerpoTablaProductos');
+            cuerpoTabla.innerHTML = '';
+
+            productos.forEach(producto => {
+                const fila = document.createElement('tr');
+                fila.innerHTML = `
+                    <td>${producto.nombre}</td>
+                    <td>${producto.marca}</td>
+                    <td>${producto.modelo}</td>
+                    <td>$${producto.precio.toFixed(2)}</td>
+                    <td>
+                        <input type='number' class='form-control quantity-input' value='1' min='1' data-id="${producto.id}">
+                    </td>
+                    <td>
+                        <button class='btn btn-sm btn-success' onclick='agregarAlCarrito(${producto.id})'>
+                            <i class='fas fa-plus'></i> Agregar
+                        </button>
+                    </td>
+                `;
+                cuerpoTabla.appendChild(fila);
+            });
+        }
+
+        // Función para agregar producto al carrito
+        function agregarAlCarrito(id) {
+            const producto = productos.find(p => p.id === id);
+            const cantidadInput = document.querySelector(`.quantity-input[data-id="${id}"]`);
+            const cantidad = parseInt(cantidadInput.value);
+
+            if (!producto || cantidad < 1) {
+                alert('Por favor, ingrese una cantidad válida');
+                return;
+            }
+
+            // Verificar si el producto ya está en el carrito
+            const productoEnCarrito = carrito.find(item => item.id === id);
+            
+            if (productoEnCarrito) {
+                productoEnCarrito.cantidad += cantidad;
+                productoEnCarrito.total = productoEnCarrito.cantidad * productoEnCarrito.precio;
+            } else {
+                carrito.push({
+                    id: producto.id,
+                    nombre: producto.nombre,
+                    marca: producto.marca,
+                    modelo: producto.modelo,
+                    precio: producto.precio,
+                    cantidad: cantidad,
+                    total: producto.precio * cantidad
+                });
+            }
+
+            // Actualizar carrito
+            actualizarCarrito();
+            
+            // Resetear cantidad
+            cantidadInput.value = 1;
+            
+            alert('Producto agregado al carrito');
+        }
+
+        // Función para actualizar el carrito
+        function actualizarCarrito() {
+            const cuerpoCarrito = document.getElementById('carrito');
+            cuerpoCarrito.innerHTML = '';
+
+            if (carrito.length === 0) {
+                cuerpoCarrito.innerHTML = '<tr><td colspan="5" class="text-center">No hay productos agregados</td></tr>';
+                document.getElementById('realizarCompra').disabled = true;
+                document.getElementById('imprimirTicket').disabled = true;
+            } else {
+                document.getElementById('realizarCompra').disabled = false;
+                document.getElementById('imprimirTicket').disabled = false;
+
+                carrito.forEach((item, index) => {
+                    const fila = document.createElement('tr');
+                    fila.innerHTML = `
+                        <td>${item.nombre} (${item.marca} ${item.modelo})</td>
+                        <td>
+                            <input type='number' class='form-control quantity-input-carrito' 
+                                   value='${item.cantidad}' min='1' 
+                                   data-index='${index}' style='width: 70px;'>
+                        </td>
+                        <td>$${item.precio.toFixed(2)}</td>
+                        <td>$${item.total.toFixed(2)}</td>
+                        <td>
+                            <button class='btn btn-sm btn-danger' onclick='eliminarDelCarrito(${index})'>
+                                <i class='fas fa-trash'></i>
+                            </button>
+                        </td>
+                    `;
+                    cuerpoCarrito.appendChild(fila);
+                });
+
+                // Agregar event listeners a los inputs de cantidad del carrito
+                document.querySelectorAll('.quantity-input-carrito').forEach(input => {
+                    input.addEventListener('change', actualizarCantidadCarrito);
+                });
+            }
+
+            // Actualizar total
+            actualizarTotal();
+        }
+
+        // Función para actualizar cantidad en el carrito
+        function actualizarCantidadCarrito(e) {
+            const index = parseInt(e.target.dataset.index);
+            const nuevaCantidad = parseInt(e.target.value);
+
+            if (nuevaCantidad < 1) {
+                alert('La cantidad debe ser al menos 1');
+                e.target.value = carrito[index].cantidad;
+                return;
+            }
+
+            carrito[index].cantidad = nuevaCantidad;
+            carrito[index].total = carrito[index].cantidad * carrito[index].precio;
+            
+            actualizarCarrito();
+        }
+
+        // Función para eliminar producto del carrito
+        function eliminarDelCarrito(index) {
+            if (confirm('¿Está seguro de que desea eliminar este producto del carrito?')) {
+                carrito.splice(index, 1);
+                actualizarCarrito();
+            }
+        }
+
+        // Función para actualizar el total
+        function actualizarTotal() {
+            const total = carrito.reduce((sum, item) => sum + item.total, 0);
+            document.getElementById('total').textContent = `$${total.toFixed(2)}`;
+        }
+
+        // Función para mostrar confirmación de compra
+        function mostrarConfirmacionCompra() {
+            if (carrito.length === 0) {
+                alert('No hay productos en el carrito');
+                return;
+            }
+
+            const total = carrito.reduce((sum, item) => sum + item.total, 0);
+            document.getElementById('totalModal').textContent = `$${total.toFixed(2)}`;
+            
+            const modal = new bootstrap.Modal(document.getElementById('confirmarCompraModal'));
+            modal.show();
+        }
+
+        // Función para realizar la compra
+        function realizarCompra() {
+            // Aquí iría la lógica para procesar la compra en un sistema real
+            const total = carrito.reduce((sum, item) => sum + item.total, 0);
+            
+            // Simular procesamiento de compra
+            alert(`Compra realizada con éxito!\nTotal: $${total.toFixed(2)}`);
+            
+            // Limpiar carrito
+            carrito = [];
+            actualizarCarrito();
+            
+            // Cerrar modal
+            const modal = bootstrap.Modal.getInstance(document.getElementById('confirmarCompraModal'));
+            modal.hide();
+        }
+
+        // Función para imprimir ticket
+        function imprimirTicket() {
+            if (carrito.length === 0) {
+                alert('No hay productos en el carrito');
+                return;
+            }
+
+            const total = carrito.reduce((sum, item) => sum + item.total, 0);
+            
+            let ticketContent = `
+                <div style="font-family: Arial, sans-serif; max-width: 300px; margin: 0 auto;">
+                    <h2 style="text-align: center; color: rgb(20, 3, 68);">DINAMO</h2>
+                    <p style="text-align: center;">Ticket de Compra</p>
+                    <p style="text-align: center;">Fecha: ${new Date().toLocaleDateString()}</p>
+                    <hr>
+                    <table style="width: 100%;">
+            `;
+            
+            carrito.forEach(item => {
+                ticketContent += `
+                    <tr>
+                        <td>${item.nombre}</td>
+                        <td>${item.cantidad} x $${item.precio.toFixed(2)}</td>
+                        <td>$${item.total.toFixed(2)}</td>
+                    </tr>
+                `;
+            });
+            
+            ticketContent += `
+                    </table>
+                    <hr>
+                    <p style="text-align: right; font-weight: bold;">Total: $${total.toFixed(2)}</p>
+                    <p style="text-align: center; font-size: 12px;">Gracias por su compra</p>
+                </div>
+            `;
+            
+            // Abrir ventana de impresión
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <html>
+                    <head>
+                        <title>Ticket de Compra</title>
+                    </head>
+                    <body>
+                        ${ticketContent}
+                    </body>
+                </html>
+            `);
+            printWindow.document.close();
+            printWindow.print();
+        }
+    </script>
+</body>
+</html>

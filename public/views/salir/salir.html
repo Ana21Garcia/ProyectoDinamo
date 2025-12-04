@@ -4,76 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cerrando sesión</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        body {
-            background-color: rgb(24, 55, 102);
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-        }
-        
-        .logout-container {
-            text-align: center;
-            background-color: rgba(255, 255, 255, 0.1);
-            padding: 40px;
-            border-radius: 15px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-            max-width: 500px;
-            width: 90%;
-        }
-        
-        .spinner {
-            border: 5px solid rgba(255, 255, 255, 0.3);
-            border-radius: 50%;
-            border-top: 5px solid white;
-            width: 50px;
-            height: 50px;
-            animation: spin 1s linear infinite;
-            margin: 0 auto 20px;
-        }
-        
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        
-        h2 {
-            margin-bottom: 15px;
-            font-size: 24px;
-        }
-        
-        p {
-            margin-bottom: 20px;
-            font-size: 16px;
-            opacity: 0.9;
-        }
-        
-        .btn {
-            padding: 10px 20px;
-            background-color: rgb(214, 166, 9);
-            color: #333;
-            border: none;
-            border-radius: 8px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.3s;
-            text-decoration: none;
-            display: inline-block;
-        }
-        
-        .btn:hover {
-            background-color: #FF7F00;
-        }
-    </style>
+    <link rel="stylesheet" href="../../css/salir.css">
 </head>
 <body>
     <div class="logout-container">
@@ -81,7 +12,7 @@
         <h2>Cerrando sesión</h2>
         <p>Estamos cerrando tu sesión de forma segura...</p>
         <p id="status-message">Eliminando datos de sesión...</p>
-        <a href="index.html" class="btn" id="redirect-btn" style="display: none;">Ir a inicio de sesión</a>
+        <a href="..public/index.html" class="btn" id="redirect-btn" style="display: none;">Ir a inicio de sesión</a>
     </div>
 
     <script>
